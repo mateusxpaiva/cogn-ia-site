@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cogn-ia.com/sitemap.xml
