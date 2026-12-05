@@ -116,7 +116,7 @@ p{margin:0}
 
 .neuro{position:relative;min-width:0;aspect-ratio:1/0.92;max-height:620px}
 .neuro canvas{position:absolute;inset:-6% -8%;width:116%;height:112%;display:block}
-.n-tag{position:absolute;left:4%;top:4%;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2);display:flex;gap:8px;align-items:center}
+.n-tag{position:absolute;left:4%;top:-7%;z-index:1;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-2);display:flex;gap:8px;align-items:center}
 .n-tag .live{color:var(--teal-text);display:inline-flex;align-items:center;gap:8px}
 .n-tag .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px rgba(95,211,196,.18)}
 .n-card{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,auto);gap:clamp(16px,3vw,36px);padding:14px 22px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);white-space:nowrap}
@@ -961,7 +961,7 @@ footer .wm{font-size:22px;color:var(--fg)}
     var C=colors();
     tx+=(mx-tx)*0.05;ty+=(my-ty)*0.05;
     var ry=(reduce?0.9:0.9+0.55*Math.sin(el*0.22))+tx*0.6,rx=-0.18+ty*0.25,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);
-    var sc=Math.min(W,H)*(W<520?0.44:0.5),ox=W/2,oy=H*0.43,breath=reduce?1:1+0.012*Math.sin(el*1.4);
+    var sc=Math.min(W,H)*(W<520?0.44:0.5),ox=W/2,oy=H*0.39,breath=reduce?1:1+0.012*Math.sin(el*1.4);
     ctx.clearRect(0,0,W,H);
     var gl=ctx.createRadialGradient(ox,oy,0,ox,oy,sc*1.1);gl.addColorStop(0,'rgba('+C.hi+','+(0.10*form).toFixed(3)+')');gl.addColorStop(1,'rgba('+C.hi+',0)');ctx.fillStyle=gl;ctx.fillRect(0,0,W,H);
     for(var i=0;i<N;i++){
