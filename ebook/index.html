@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-book grátis: IA aplicada ao mercado de segurança · Cogn.IA</title>
+<meta name="description" content="E-book gratuito da Cogn.IA: como separar IA de verdade de promessa, o custo invisível do falso alarme e um checklist de 10 perguntas antes de comprar analíticos de vídeo.">
+<link rel="canonical" href="https://cogn-ia.com/ebook/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="E-book grátis: IA aplicada ao mercado de segurança">
+<meta property="og:description" content="Como separar IA de verdade de promessa e fazer a tecnologia trabalhar a favor do operador. Por Mateus Paiva, CEO da Cogn.IA.">
+<meta property="og:image" content="https://cogn-ia.com/ebook/og-ebook.jpg">
+<meta property="og:url" content="https://cogn-ia.com/ebook/">
+<meta name="theme-color" content="#08182C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308182c'/%3E%3Ctext x='32' y='43' font-family='Poppins,Arial' font-weight='700' font-size='30' text-anchor='middle' fill='%231fb6a8'%3EIA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#08182C;--panel:#0F2B4A;--line:#1D3C5F;--fg:#E8F0F8;--fg2:#9FB6CF;--teal:#1FB6A8;--teal2:#5FD3C4;--surface:#FFFFFF;--field:#F4F7FA;--ink:#08182C;--ink2:#3F546B;--rule:#D2DEE9;--wa:#128C4A;
+  --sans:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--sans);background:radial-gradient(900px 600px at 85% 10%,rgba(31,182,168,.16),transparent 70%),radial-gradient(800px 600px at 0% 100%,rgba(31,95,168,.28),transparent 70%),var(--bg);color:var(--fg);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--teal2);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+header{padding:22px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700;font-size:22px;text-decoration:none;letter-spacing:-.01em}.brand i{font-style:normal;color:var(--teal)}
+header a.back{font-size:14px;color:var(--fg2);text-decoration:none}header a.back:hover{color:var(--fg)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 clamp(40px,6vw,72px)}
+.eyebrow{color:var(--teal2);display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.025em;margin:18px 0 16px}
+h1 em{font-style:normal;color:var(--teal2)}
+.lead{font-size:clamp(16px,1.5vw,18px);color:var(--fg2);max-width:52ch;margin:0 0 24px}
+.book{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center;margin:8px 0 26px}
+.book img{width:150px;height:auto;border-radius:6px;box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-3deg)}
+ul.learn{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ul.learn li{padding-left:28px;position:relative;font-size:15px;color:var(--fg)}
+ul.learn li:before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:rgba(31,182,168,.18);box-shadow:inset 0 0 0 5px var(--teal)}
+.author{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--fg2)}
+.author img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center 22%}
+.author b{color:var(--fg);font-weight:600;display:block}
+.card{background:var(--surface);color:var(--ink);border-radius:20px;padding:clamp(22px,3vw,34px);box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.card h2{margin:0 0 4px;font-size:22px;letter-spacing:-.01em}
+.card .sub{margin:0 0 18px;color:var(--ink2);font-size:14.5px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink)}
+label small{font-weight:400;color:var(--ink2)}
+input,select{font:inherit;font-size:15.5px;padding:12px 14px;border-radius:11px;border:1.5px solid var(--rule);background:var(--field);color:var(--ink);width:100%}
+input:focus,select:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px rgba(31,182,168,.18)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;font-weight:600;font-size:16px;padding:15px 22px;border-radius:12px;border:0;background:var(--teal);color:var(--ink);cursor:pointer;transition:transform .15s,background .15s}
+button:hover{transform:translateY(-1px);background:#25C7B8}
+button[disabled]{opacity:.6;cursor:wait}
+.msg{font-size:14px;color:#B3261E;min-height:1.2em;margin:0}
+.lgpd{font-size:12px;color:var(--ink2);margin:0;line-height:1.5}
+.ok{display:none;text-align:center;padding:10px 0}
+.ok .chk{width:58px;height:58px;border-radius:50%;background:rgba(31,182,168,.14);display:grid;place-items:center;margin:0 auto 14px}
+.ok h2{margin-bottom:8px}
+.ok p{color:var(--ink2);font-size:15px;margin:0 0 18px}
+.ok a.dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:15px 24px;border-radius:12px;width:100%}
+.ok a.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;color:var(--wa);font-weight:600;text-decoration:none;font-size:15px;padding:12px;width:100%;border:1.5px solid var(--rule);border-radius:12px}
+.done .ok{display:block}.done form{display:none}.done .head{display:none}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--fg2);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:880px){.hero{grid-template-columns:1fr}.book{grid-template-columns:110px 1fr}.book img{width:110px}}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/">Cogn<i>.IA</i></a>
+  <a class="back" href="/">Conheça a plataforma →</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="eyebrow mono">E-book gratuito</span>
+      <h1>IA aplicada ao mercado de <em>segurança</em></h1>
+      <p class="lead">Como separar IA de verdade de promessa, parar de comprar elefante branco e fazer a tecnologia trabalhar a favor do operador.</p>
+      <div class="book">
+        <img src="capa-ebook-ia-aplicada.jpg" alt="Capa do e-book IA aplicada ao mercado de segurança" width="150" height="212">
+        <ul class="learn">
+          <li>Por que tantos projetos de IA em segurança frustram</li>
+          <li>IA de verdade × IA "colada" em sistema antigo</li>
+          <li>O custo invisível do falso alarme</li>
+          <li>Checklist: 10 perguntas antes de comprar um analítico</li>
+        </ul>
+      </div>
+      <div class="author"><img src="../img/na-midia-ceo-mateus-paiva.jpg" alt=""><div><b>Mateus Paiva</b>CEO da Cogn.IA</div></div>
+    </div>
+
+    <div class="card" id="card">
+      <div class="head">
+        <h2>Receba o e-book agora</h2>
+        <p class="sub">Preencha e o download começa na hora.</p>
+      </div>
+      <form id="f-ebook" novalidate>
+        <label for="e-nome">Seu nome<input id="e-nome" name="nome" autocomplete="name" required></label>
+        <label for="e-emp">Empresa<input id="e-emp" name="empresa" autocomplete="organization"></label>
+        <label for="e-perfil">Você é
+          <select id="e-perfil" name="perfil">
+            <option>Central de monitoramento</option>
+            <option>Portaria virtual</option>
+            <option>Integrador</option>
+            <option>Empresa</option>
+            <option>Setor público</option>
+            <option>Outro</option>
+          </select>
+        </label>
+        <div class="row2">
+          <label for="e-tel"><span>WhatsApp</span><input id="e-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(19) 99999-9999"></label>
+          <label for="e-mail"><span>E-mail <small>(opcional)</small></span><input id="e-mail" name="email" type="email" autocomplete="email"></label>
+        </div>
+        <p class="msg" id="e-msg" aria-live="polite"></p>
+        <button type="submit" id="e-btn">Quero o e-book</button>
+        <p class="lgpd">Usamos seus dados apenas para enviar o material e falar com você sobre a Cogn.IA. Você pode pedir a exclusão a qualquer momento em comercial@cogn-ia.com.</p>
+      </form>
+      <div class="ok" role="status">
+        <div class="chk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F7F74" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Pronto, o e-book é seu!</h2>
+        <p>Se o download não começou, use o botão abaixo.</p>
+        <a class="dl" id="e-dl" href="IA-aplicada-ao-mercado-de-seguranca-Cogn.IA.pdf" download>Baixar o e-book (PDF)</a>
+        <a class="wa" href="https://wa.me/551931997909?text=Ol%C3%A1!%20Baixei%20o%20e-book%20de%20IA%20aplicada%20e%20quero%20conversar%20sobre%20a%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero uma conversa de 30 minutos</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span>Cogn.IA · Limeira/SP · IA de verdade para a segurança eletrônica</span>
+  <span><a href="/">cogn-ia.com</a> · <a href="https://www.instagram.com/cognia.tech/" target="_blank" rel="noopener">@cognia.tech</a></span>
+</div></footer>
+
+<script>
+(function(){
+  var f=document.getElementById('f-ebook'),msg=document.getElementById('e-msg'),btn=document.getElementById('e-btn'),card=document.getElementById('card');
+  var g=function(id){return (document.getElementById(id).value||'').trim();};
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!g('e-nome')){msg.textContent='Informe seu nome para continuar.';document.getElementById('e-nome').focus();return;}
+    var tel=g('e-tel').replace(/\D/g,'');
+    if(tel.length<10&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('e-mail'))){msg.textContent='Deixe seu WhatsApp (com DDD) ou um e-mail válido.';document.getElementById('e-tel').focus();return;}
+    msg.textContent='';btn.disabled=true;
+    try{
+      var q=new URLSearchParams(location.search),src=q.get('utm_source')||'';
+      if(!src&&document.referrer){try{src=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(_){}}
+      var ori='E-book IA aplicada'+(src&&src.indexOf('cogn-ia.com')<0?' · '+src:'')+(q.get('utm_campaign')?' · '+q.get('utm_campaign'):'');
+      fetch('https://erp.cogn-ia.com/api/index.php',{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain'},
+        body:JSON.stringify({acao:'lead_publico',nome:g('e-nome'),empresa:g('e-emp'),email:g('e-mail'),telefone:g('e-tel'),perfil:g('e-perfil'),cameras:'',mensagem:'['+ori+'] Baixou o e-book IA aplicada ao mercado de segurança.',origem:ori})}).catch(function(){});
+    }catch(_){}
+    card.classList.add('done');
+    setTimeout(function(){document.getElementById('e-dl').click();},400);
+  });
+})();
+</script>
+</body>
+</html>
