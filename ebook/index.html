@@ -29,7 +29,8 @@ header .wrap{display:flex;justify-content:space-between;align-items:center}
 .brand{font-weight:700;font-size:22px;text-decoration:none;letter-spacing:-.01em}.brand i{font-style:normal;color:var(--teal)}
 header a.back{font-size:14px;color:var(--fg2);text-decoration:none}header a.back:hover{color:var(--fg)}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding:clamp(20px,4vw,48px) 0 clamp(40px,6vw,72px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-areas:'intro card' 'more card';column-gap:clamp(28px,5vw,64px);row-gap:8px;align-items:center;padding:clamp(20px,4vw,48px) 0 clamp(40px,6vw,72px)}
+.intro{grid-area:intro;align-self:end}.more{grid-area:more;align-self:start}.card{grid-area:card}
 .eyebrow{color:var(--teal2);display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
 h1{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.025em;margin:18px 0 16px}
 h1 em{font-style:normal;color:var(--teal2)}
@@ -65,7 +66,7 @@ button[disabled]{opacity:.6;cursor:wait}
 .done .ok{display:block}.done form{display:none}.done .head{display:none}
 footer{border-top:1px solid var(--line);padding:22px 0;color:var(--fg2);font-size:13px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:880px){.hero{grid-template-columns:1fr}.book{grid-template-columns:110px 1fr}.book img{width:110px}}
+@media (max-width:880px){.hero{grid-template-columns:1fr;grid-template-areas:'intro' 'card' 'more';row-gap:22px;padding-top:6px}.intro .lead{display:none}h1{margin:12px 0 0;font-size:30px}header{padding:14px 0}.book{grid-template-columns:110px 1fr}.book img{width:110px}}
 @media (max-width:480px){.row2{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -78,10 +79,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <main class="wrap">
   <section class="hero">
-    <div>
+    <div class="intro">
       <span class="eyebrow mono">E-book gratuito</span>
       <h1>IA aplicada ao mercado de <em>segurança</em></h1>
       <p class="lead">Como separar IA de verdade de promessa, parar de comprar elefante branco e fazer a tecnologia trabalhar a favor do operador.</p>
+    </div>
+    <div class="more">
       <div class="book">
         <img src="capa-ebook-ia-aplicada.jpg" alt="Capa do e-book IA aplicada ao mercado de segurança" width="150" height="212">
         <ul class="learn">
@@ -97,25 +100,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="card" id="card">
       <div class="head">
         <h2>Receba o e-book agora</h2>
-        <p class="sub">Preencha e o download começa na hora.</p>
+        <p class="sub">Só 2 campos. O download começa na hora.</p>
       </div>
       <form id="f-ebook" novalidate>
         <label for="e-nome">Seu nome<input id="e-nome" name="nome" autocomplete="name" required></label>
-        <label for="e-emp">Empresa<input id="e-emp" name="empresa" autocomplete="organization"></label>
-        <label for="e-perfil">Você é
-          <select id="e-perfil" name="perfil">
-            <option>Central de monitoramento</option>
-            <option>Portaria virtual</option>
-            <option>Integrador</option>
-            <option>Empresa</option>
-            <option>Setor público</option>
-            <option>Outro</option>
-          </select>
-        </label>
-        <div class="row2">
-          <label for="e-tel"><span>WhatsApp</span><input id="e-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(19) 99999-9999"></label>
-          <label for="e-mail"><span>E-mail <small>(opcional)</small></span><input id="e-mail" name="email" type="email" autocomplete="email"></label>
-        </div>
+        <label for="e-tel"><span>WhatsApp</span><input id="e-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(19) 99999-9999" required></label>
+        <label for="e-emp"><span>Empresa <small>(opcional)</small></span><input id="e-emp" name="empresa" autocomplete="organization"></label>
         <p class="msg" id="e-msg" aria-live="polite"></p>
         <button type="submit" id="e-btn">Quero o e-book</button>
         <p class="lgpd">Usamos seus dados apenas para enviar o material e falar com você sobre a Cogn.IA. Você pode pedir a exclusão a qualquer momento em comercial@cogn-ia.com.</p>
@@ -139,12 +129,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <script>
 (function(){
   var f=document.getElementById('f-ebook'),msg=document.getElementById('e-msg'),btn=document.getElementById('e-btn'),card=document.getElementById('card');
-  var g=function(id){return (document.getElementById(id).value||'').trim();};
+  var g=function(id){var el=document.getElementById(id);return el?(el.value||'').trim():'';};
   f.addEventListener('submit',function(e){
     e.preventDefault();
     if(!g('e-nome')){msg.textContent='Informe seu nome para continuar.';document.getElementById('e-nome').focus();return;}
     var tel=g('e-tel').replace(/\D/g,'');
-    if(tel.length<10&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('e-mail'))){msg.textContent='Deixe seu WhatsApp (com DDD) ou um e-mail válido.';document.getElementById('e-tel').focus();return;}
+    if(tel.length<10){msg.textContent='Informe seu WhatsApp com DDD.';document.getElementById('e-tel').focus();return;}
     msg.textContent='';btn.disabled=true;
     try{
       var q=new URLSearchParams(location.search),src=q.get('utm_source')||'';
