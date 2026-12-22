@@ -1089,7 +1089,7 @@ footer .wm{font-size:22px;color:var(--fg)}
       var q=new URLSearchParams(location.search),orig=q.get('utm_source')||'';
       if(!orig&&document.referrer){try{orig=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(_){}}
       var ori='Site'+(orig&&orig.indexOf('cogn-ia.com')<0?' · '+orig:'')+(q.get('utm_campaign')?' · '+q.get('utm_campaign'):'')+' · '+(via==='wa'?'WhatsApp':'E-mail');
-      fetch('https://erp.cogn-ia.com/api/index.php',{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain'},
+      fetch('https://erp.cogn-ia.com/cognia/sync/cg-lead-site.php',{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain'},
         body:JSON.stringify({acao:'lead_publico',nome:g('c-nome'),empresa:g('c-emp'),email:g('c-mail'),telefone:g('c-tel'),perfil:perfil,cameras:g('c-cams'),mensagem:'['+ori+'] '+g('c-msg'),origem:ori})}).catch(function(){});
     }catch(_){}
     if(via==='wa'){
