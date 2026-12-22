@@ -140,10 +140,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       var q=new URLSearchParams(location.search),src=q.get('utm_source')||'';
       if(!src&&document.referrer){try{src=new URL(document.referrer).hostname.replace(/^www\./,'');}catch(_){}}
       var ori='E-book IA aplicada'+(src&&src.indexOf('cogn-ia.com')<0?' · '+src:'')+(q.get('utm_campaign')?' · '+q.get('utm_campaign'):'');
-      fetch('https://erp.cogn-ia.com/api/index.php',{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain'},
+      fetch('https://erp.cogn-ia.com/cognia/sync/cg-lead-site.php',{method:'POST',mode:'no-cors',keepalive:true,credentials:'omit',headers:{'Content-Type':'text/plain'},
         body:JSON.stringify({acao:'lead_publico',nome:g('e-nome'),empresa:g('e-emp'),email:g('e-mail'),telefone:g('e-tel'),perfil:g('e-perfil'),cameras:'',mensagem:'['+ori+'] Baixou o e-book IA aplicada ao mercado de segurança.',origem:ori})}).catch(function(){});
     }catch(_){}
-    /* cópia garantida do lead (Google Forms) enquanto o endereço público do ERP não volta */
+    /* cópia de segurança do lead (Google Forms), além do CRM */
     try{
       var gf=new URLSearchParams();
       gf.append('entry.1877690344',g('e-nome'));gf.append('entry.394491783',g('e-emp'));gf.append('entry.2019213392',g('e-perfil'));
